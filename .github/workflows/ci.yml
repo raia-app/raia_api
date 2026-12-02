@@ -13,7 +13,11 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Roda o mesmo job uma vez para cada sistema da lista.
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       # Baixa o código do repositório para o runner.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
