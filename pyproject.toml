@@ -11,7 +11,7 @@ dependencies = []
 # Ferramentas usadas só durante o desenvolvimento.
 # Para instalar: python -m pip install --group dev
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
 
 # Onde o pytest procura os testes e onde fica o código da Raia.
 [tool.pytest.ini_options]
@@ -21,6 +21,8 @@ pythonpath = ["src"]
 [tool.ruff]
 # O PEP 8 recomenda no máximo 79 caracteres por linha.
 line-length = 79
+# O código da Raia fica em src.
+src = ["src"]
 
 [tool.ruff.lint]
 # E, W: estilo do PEP 8. F: erros prováveis. I: ordem dos imports.
