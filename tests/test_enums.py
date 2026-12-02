@@ -1,4 +1,5 @@
 import pytest
+
 from raia.enums import Effort, Stroke
 
 
