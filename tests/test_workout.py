@@ -1,7 +1,7 @@
 import pytest
-from raia.workout import WorkoutSet
 
 from raia.enums import Stroke
+from raia.workout import WorkoutSet
 
 
 def test_set_keeps_stroke_and_distance():
