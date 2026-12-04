@@ -1,0 +1,9 @@
+# Roda o ruff antes de cada commit, conferindo só o que vai entrar nele.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: ruff check --fix
+        language: system
+        types: [python]
