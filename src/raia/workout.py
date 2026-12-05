@@ -39,7 +39,6 @@ class Workout:
     @property
     def total_distance_in_meters(self):
         """Devolve a soma das distâncias de todas as séries."""
-        total = 0
-        for workout_set in self.sets:
-            total += workout_set.distance_in_meters
-        return total
+        return sum(
+            workout_set.distance_in_meters for workout_set in self.sets
+        )
