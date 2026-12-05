@@ -11,7 +11,7 @@ dependencies = []
 # Ferramentas usadas só durante o desenvolvimento.
 # Para instalar: python -m pip install --group dev
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff==0.17.6"]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "pre-commit==4.7.0"]
 
 # Onde o pytest procura os testes e onde fica o código da Raia.
 [tool.pytest.ini_options]
