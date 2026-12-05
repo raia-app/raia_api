@@ -1,7 +1,10 @@
+from datetime import date
+
 import pytest
 
-from raia.enums import Stroke
-from raia.workout import WorkoutSet
+from raia.enums import Effort, Stroke
+from raia.pool import PoolLength
+from raia.workout import Workout, WorkoutSet
 
 
 def test_set_keeps_stroke_and_distance():
@@ -18,3 +21,25 @@ def test_set_time_is_optional():
 def test_set_with_zero_distance_is_rejected():
     with pytest.raises(ValueError):
         WorkoutSet(Stroke.FREESTYLE, 0)
+
+def test_workout_total_distance_adds_its_sets():
+    workout = Workout(
+        workout_date=date(2026, 12, 1),
+        pool=PoolLength(25),
+        effort=Effort.MODERATE,
+        sets=(
+            WorkoutSet(Stroke.FREESTYLE, 400),
+            WorkoutSet(Stroke.BACKSTROKE, 200),
+        ),
+    )
+    assert workout.total_distance_in_meters == 600
+
+
+def test_workout_without_sets_is_rejected():
+    with pytest.raises(ValueError):
+        Workout(
+            workout_date=date(2026, 12, 1),
+            pool=PoolLength(25),
+            effort=Effort.MODERATE,
+            sets=(),
+        )

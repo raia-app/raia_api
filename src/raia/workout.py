@@ -1,8 +1,10 @@
 """Treino de natação e as suas séries."""
 
 from dataclasses import dataclass
+from datetime import date
 
-from raia.enums import Stroke
+from raia.enums import Effort, Stroke
+from raia.pool import PoolLength
 
 
 @dataclass(frozen=True)
@@ -19,3 +21,25 @@ class WorkoutSet:
             raise ValueError(
                 "A distância da série precisa ser maior que zero."
             )
+
+@dataclass(frozen=True)
+class Workout:
+    """Um treino: o dia, a piscina, o esforço e as séries nadadas."""
+
+    workout_date: date
+    pool: PoolLength
+    effort: Effort
+    sets: tuple[WorkoutSet, ...]
+
+    def __post_init__(self):
+        """Recusa treinos sem nenhuma série."""
+        if not self.sets:
+            raise ValueError("O treino precisa de pelo menos uma série.")
+
+    @property
+    def total_distance_in_meters(self):
+        """Devolve a soma das distâncias de todas as séries."""
+        total = 0
+        for workout_set in self.sets:
+            total += workout_set.distance_in_meters
+        return total
