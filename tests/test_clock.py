@@ -1,9 +1,14 @@
 from datetime import date
 
-from raia.clock import FixedClock
+from raia.clock import FixedClock, SystemClock
 
 
 def test_fixed_clock_always_returns_the_given_date():
     clock = FixedClock(date(2026, 12, 10))
 
     assert clock.today() == date(2026, 12, 10)
+
+def test_system_clock_returns_the_computer_date():
+    clock = SystemClock()
+
+    assert clock.today() == date.today()

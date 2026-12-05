@@ -17,3 +17,11 @@ class FixedClock:
     def today(self):
         """Devolve a data em que este relógio está parado."""
         return self.fixed_date
+
+
+class SystemClock:
+    """O relógio de verdade: pergunta a data ao computador."""
+
+    def today(self):
+        """Devolve a data de hoje, segundo o computador."""
+        return date.today()
