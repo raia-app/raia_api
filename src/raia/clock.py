@@ -2,6 +2,16 @@
 
 from dataclasses import dataclass
 from datetime import date
+from typing import Protocol, runtime_checkable
+
+
+@runtime_checkable
+class Clock(Protocol):
+    """Qualquer coisa que saiba dizer a data de hoje."""
+
+    def today(self) -> date:
+        """Devolve a data de hoje."""
+        ...
 
 
 @dataclass(frozen=True)
