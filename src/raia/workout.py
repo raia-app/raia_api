@@ -74,3 +74,12 @@ class Workout:
             sum(workout_set.duration_in_seconds for workout_set in timed_sets),
             sum(workout_set.distance_in_meters for workout_set in timed_sets),
         )
+
+    @property
+    def is_pace_estimated(self):
+        """Diz se o ritmo é só uma estimativa.
+
+        No modo total, o tempo inclui os descansos, então o ritmo
+        calculado é aproximado.
+        """
+        return self.is_total_mode and self.pace is not None
