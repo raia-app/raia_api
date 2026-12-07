@@ -32,3 +32,10 @@ jobs:
       - run: python -m pip install --group dev
       - run: ruff check .
       - run: pytest -v
+      - name: Resumo
+        if: always()
+        shell: bash
+        run: |
+          echo "## ${{ matrix.os }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Situação: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- $(python --version)" >> "$GITHUB_STEP_SUMMARY"
