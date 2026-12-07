@@ -70,3 +70,27 @@ def test_workout_does_not_fit_pool_when_one_set_does_not_fit():
     )
 
     assert workout.fits_pool is False
+
+def test_workout_with_one_set_is_total_mode():
+    workout = Workout(
+        workout_date=date(2026, 12, 1),
+        pool=PoolLength(25),
+        effort=Effort.MODERATE,
+        sets=(WorkoutSet(Stroke.FREESTYLE, 1500, 1680),),
+    )
+
+    assert workout.is_total_mode is True
+
+
+def test_workout_with_many_sets_is_not_total_mode():
+    workout = Workout(
+        workout_date=date(2026, 12, 1),
+        pool=PoolLength(25),
+        effort=Effort.MODERATE,
+        sets=(
+            WorkoutSet(Stroke.FREESTYLE, 400),
+            WorkoutSet(Stroke.BACKSTROKE, 200),
+        ),
+    )
+
+    assert workout.is_total_mode is False

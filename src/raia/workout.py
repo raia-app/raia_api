@@ -50,3 +50,8 @@ class Workout:
             self.pool.fits(workout_set.distance_in_meters)
             for workout_set in self.sets
         )
+
+    @property
+    def is_total_mode(self):
+        """Diz se o treino foi registrado no modo total (uma série só)."""
+        return len(self.sets) == 1
