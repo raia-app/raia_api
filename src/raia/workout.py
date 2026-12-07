@@ -1,7 +1,7 @@
 """Treino de natação e as suas séries."""
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 
 from raia.enums import Effort, Stroke
 from raia.pace import Pace
@@ -34,6 +34,9 @@ class Workout:
 
     def __post_init__(self):
         """Recusa treinos sem nenhuma série."""
+        if isinstance(self.workout_date, datetime):
+            raise TypeError("A data do treino não pode ter hora.")
+
         if not self.sets:
             raise ValueError("O treino precisa de pelo menos uma série.")
 

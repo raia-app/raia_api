@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 
 import pytest
 
@@ -106,3 +106,32 @@ def test_workout_without_any_time_has_no_pace():
     )
 
     assert workout.pace is None
+
+def test_pace_is_estimated_in_total_mode():
+    workout = make_workout(WorkoutSet(Stroke.FREESTYLE, 1500, 1800))
+
+    assert workout.is_pace_estimated is True
+
+
+def test_pace_is_not_estimated_with_many_sets():
+    workout = make_workout(
+        WorkoutSet(Stroke.FREESTYLE, 400, 420),
+        WorkoutSet(Stroke.BACKSTROKE, 200, 240),
+    )
+
+    assert workout.is_pace_estimated is False
+
+
+def test_pace_is_not_estimated_when_there_is_no_pace():
+    workout = make_workout(WorkoutSet(Stroke.FREESTYLE, 1500))
+
+    assert workout.is_pace_estimated is False
+
+def test_workout_date_with_time_is_rejected():
+    with pytest.raises(TypeError):
+        Workout(
+            workout_date=datetime(2026, 12, 1, 7, 30),
+            pool=PoolLength(25),
+            effort=Effort.MODERATE,
+            sets=(WorkoutSet(Stroke.FREESTYLE, 400),),
+        )
