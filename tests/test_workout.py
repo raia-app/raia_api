@@ -43,3 +43,30 @@ def test_workout_without_sets_is_rejected():
             effort=Effort.MODERATE,
             sets=(),
         )
+
+def test_workout_fits_pool_when_every_set_fits():
+    workout = Workout(
+        workout_date=date(2026, 12, 1),
+        pool=PoolLength(25),
+        effort=Effort.MODERATE,
+        sets=(
+            WorkoutSet(Stroke.FREESTYLE, 400),
+            WorkoutSet(Stroke.BACKSTROKE, 200),
+        ),
+    )
+
+    assert workout.fits_pool is True
+
+
+def test_workout_does_not_fit_pool_when_one_set_does_not_fit():
+    workout = Workout(
+        workout_date=date(2026, 12, 1),
+        pool=PoolLength(25),
+        effort=Effort.MODERATE,
+        sets=(
+            WorkoutSet(Stroke.FREESTYLE, 400),
+            WorkoutSet(Stroke.BACKSTROKE, 210),
+        ),
+    )
+
+    assert workout.fits_pool is False

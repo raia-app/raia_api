@@ -42,3 +42,11 @@ class Workout:
         return sum(
             workout_set.distance_in_meters for workout_set in self.sets
         )
+
+    @property
+    def fits_pool(self):
+        """Diz se todas as séries fecham com o tamanho da piscina."""
+        return all(
+            self.pool.fits(workout_set.distance_in_meters)
+            for workout_set in self.sets
+        )
