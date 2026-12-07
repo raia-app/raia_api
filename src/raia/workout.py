@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from raia.enums import Effort, Stroke
+from raia.pace import Pace
 from raia.pool import PoolLength
 
 
@@ -55,3 +56,21 @@ class Workout:
     def is_total_mode(self):
         """Diz se o treino foi registrado no modo total (uma série só)."""
         return len(self.sets) == 1
+
+    @property
+    def pace(self):
+        """Devolve o ritmo do treino, usando só as séries com tempo.
+
+        Se nenhuma série tem tempo, o treino não tem ritmo: devolve None.
+        """
+        timed_sets = [
+            workout_set
+            for workout_set in self.sets
+            if workout_set.duration_in_seconds is not None
+        ]
+        if not timed_sets:
+            return None
+        return Pace.from_swim(
+            sum(workout_set.duration_in_seconds for workout_set in timed_sets),
+            sum(workout_set.distance_in_meters for workout_set in timed_sets),
+        )
