@@ -1,0 +1,56 @@
+from datetime import date
+
+from raia.enums import Effort, Stroke
+from raia.pool import PoolLength
+from raia.repository import InMemoryWorkoutRepository
+from raia.workout import Workout, WorkoutSet
+
+
+def make_workout():
+    # Um treino qualquer, só para ter o que guardar.
+    return Workout(
+        workout_date=date(2026, 12, 1),
+        pool=PoolLength(25),
+        effort=Effort.MODERATE,
+        sets=(WorkoutSet(Stroke.FREESTYLE, 400),),
+    )
+
+
+def test_add_gives_the_workout_an_id():
+    repository = InMemoryWorkoutRepository()
+
+    stored_workout = repository.add(make_workout())
+
+    assert stored_workout.workout_id == 1
+
+
+def test_each_workout_gets_a_new_id():
+    repository = InMemoryWorkoutRepository()
+
+    first = repository.add(make_workout())
+    second = repository.add(make_workout())
+
+    assert first.workout_id == 1
+    assert second.workout_id == 2
+
+
+def test_add_does_not_change_the_original_workout():
+    repository = InMemoryWorkoutRepository()
+    workout = make_workout()
+
+    repository.add(workout)
+
+    assert workout.workout_id is None
+
+
+def test_get_returns_the_stored_workout():
+    repository = InMemoryWorkoutRepository()
+    stored_workout = repository.add(make_workout())
+
+    assert repository.get(stored_workout.workout_id) == stored_workout
+
+
+def test_get_returns_none_for_an_unknown_id():
+    repository = InMemoryWorkoutRepository()
+
+    assert repository.get(99) is None
