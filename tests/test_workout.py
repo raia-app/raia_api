@@ -135,3 +135,8 @@ def test_workout_date_with_time_is_rejected():
             effort=Effort.MODERATE,
             sets=(WorkoutSet(Stroke.FREESTYLE, 400),),
         )
+
+def test_new_workout_has_no_id_yet():
+    workout = make_workout(WorkoutSet(Stroke.FREESTYLE, 400))
+
+    assert workout.workout_id is None
