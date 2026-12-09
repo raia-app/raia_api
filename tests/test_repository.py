@@ -54,3 +54,16 @@ def test_get_returns_none_for_an_unknown_id():
     repository = InMemoryWorkoutRepository()
 
     assert repository.get(99) is None
+
+def test_list_all_is_empty_at_first():
+    repository = InMemoryWorkoutRepository()
+
+    assert repository.list_all() == []
+
+
+def test_list_all_returns_workouts_in_the_order_they_were_added():
+    repository = InMemoryWorkoutRepository()
+    first = repository.add(make_workout())
+    second = repository.add(make_workout())
+
+    assert repository.list_all() == [first, second]

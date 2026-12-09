@@ -24,3 +24,7 @@ class InMemoryWorkoutRepository:
     def get(self, workout_id):
         """Devolve o treino com esse número, ou None se não existir."""
         return self._workouts.get(workout_id)
+
+    def list_all(self):
+        """Devolve todos os treinos, na ordem em que foram guardados."""
+        return list(self._workouts.values())
