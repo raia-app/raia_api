@@ -31,6 +31,7 @@ class Workout:
     pool: PoolLength
     effort: Effort
     sets: tuple[WorkoutSet, ...]
+    workout_id: int | None = None
 
     def __post_init__(self):
         """Recusa treinos sem nenhuma série."""
