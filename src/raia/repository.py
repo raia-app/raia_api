@@ -3,6 +3,10 @@
 from dataclasses import replace
 
 
+class WorkoutNotFoundError(Exception):
+    """Não existe treino guardado com esse número."""
+
+
 class InMemoryWorkoutRepository:
     """Guarda os treinos num dicionário, na memória.
 
@@ -28,3 +32,9 @@ class InMemoryWorkoutRepository:
     def list_all(self):
         """Devolve todos os treinos, na ordem em que foram guardados."""
         return list(self._workouts.values())
+
+    def update(self, workout):
+        """Troca o treino guardado pelo novo, mantendo o mesmo número."""
+        if workout.workout_id not in self._workouts:
+            raise WorkoutNotFoundError(workout.workout_id)
+        self._workouts[workout.workout_id] = workout

@@ -1,8 +1,11 @@
+from dataclasses import replace
 from datetime import date
+
+import pytest
 
 from raia.enums import Effort, Stroke
 from raia.pool import PoolLength
-from raia.repository import InMemoryWorkoutRepository
+from raia.repository import InMemoryWorkoutRepository, WorkoutNotFoundError
 from raia.workout import Workout, WorkoutSet
 
 
@@ -67,3 +70,20 @@ def test_list_all_returns_workouts_in_the_order_they_were_added():
     second = repository.add(make_workout())
 
     assert repository.list_all() == [first, second]
+
+def test_update_replaces_the_stored_workout():
+    repository = InMemoryWorkoutRepository()
+    stored_workout = repository.add(make_workout())
+    changed_workout = replace(stored_workout, effort=Effort.HARD)
+
+    repository.update(changed_workout)
+
+    assert repository.list_all() == [changed_workout]
+
+
+def test_update_of_an_unknown_workout_is_rejected():
+    repository = InMemoryWorkoutRepository()
+    unknown_workout = replace(make_workout(), workout_id=99)
+
+    with pytest.raises(WorkoutNotFoundError):
+        repository.update(unknown_workout)
