@@ -141,3 +141,7 @@ class SqliteWorkoutRepository:
             )
             if cursor.rowcount == 0:
                 raise WorkoutNotFoundError(workout_id)
+
+    def close(self):
+        """Fecha a conexão com o banco."""
+        self._connection.close()

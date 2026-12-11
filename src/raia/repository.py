@@ -34,6 +34,10 @@ class WorkoutRepository(Protocol):
         """Exclui o treino com esse número."""
         ...
 
+    def close(self) -> None:
+        """Libera o que o repositório tiver aberto."""
+        ...
+
 
 class InMemoryWorkoutRepository:
     """Guarda os treinos num dicionário, na memória.
@@ -72,3 +76,6 @@ class InMemoryWorkoutRepository:
         if workout_id not in self._workouts:
             raise WorkoutNotFoundError(workout_id)
         del self._workouts[workout_id]
+
+    def close(self):
+        """Não há nada para fechar: os treinos estão só na memória."""
