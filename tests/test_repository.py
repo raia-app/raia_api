@@ -5,7 +5,7 @@ import pytest
 
 from raia.enums import Effort, Stroke
 from raia.pool import PoolLength
-from raia.repository import WorkoutNotFoundError
+from raia.repository import WorkoutNotFoundError, WorkoutRepository
 from raia.workout import Workout, WorkoutSet
 
 
@@ -99,3 +99,6 @@ def test_ids_of_deleted_workouts_are_not_reused(repository):
     second = repository.add(make_workout())
 
     assert second.workout_id == 2
+
+def test_repository_follows_the_contract(repository):
+    assert isinstance(repository, WorkoutRepository)

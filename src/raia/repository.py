@@ -1,10 +1,38 @@
 """Repositórios: onde os treinos são guardados."""
 
 from dataclasses import replace
+from typing import Protocol, runtime_checkable
+
+from raia.workout import Workout
 
 
 class WorkoutNotFoundError(Exception):
     """Não existe treino guardado com esse número."""
+
+
+@runtime_checkable
+class WorkoutRepository(Protocol):
+    """Qualquer lugar que saiba guardar e devolver treinos."""
+
+    def add(self, workout: Workout) -> Workout:
+        """Guarda o treino e devolve uma cópia com o número dado a ele."""
+        ...
+
+    def get(self, workout_id: int) -> Workout | None:
+        """Devolve o treino com esse número, ou None se não existir."""
+        ...
+
+    def list_all(self) -> list[Workout]:
+        """Devolve todos os treinos, na ordem em que foram guardados."""
+        ...
+
+    def update(self, workout: Workout) -> None:
+        """Troca o treino guardado pelo novo, mantendo o mesmo número."""
+        ...
+
+    def delete(self, workout_id: int) -> None:
+        """Exclui o treino com esse número."""
+        ...
 
 
 class InMemoryWorkoutRepository:
@@ -38,3 +66,9 @@ class InMemoryWorkoutRepository:
         if workout.workout_id not in self._workouts:
             raise WorkoutNotFoundError(workout.workout_id)
         self._workouts[workout.workout_id] = workout
+
+    def delete(self, workout_id):
+        """Exclui o treino com esse número."""
+        if workout_id not in self._workouts:
+            raise WorkoutNotFoundError(workout_id)
+        del self._workouts[workout_id]
