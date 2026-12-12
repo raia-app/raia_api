@@ -1,5 +1,9 @@
+from datetime import date
+
 import pytest
 
+from raia.api import create_app
+from raia.clock import FixedClock
 from raia.repository import InMemoryWorkoutRepository
 from raia.sqlite_repository import SqliteWorkoutRepository
 
@@ -12,3 +16,14 @@ def repository(request):
     new_repository = request.param()
     yield new_repository
     new_repository.close()
+
+
+@pytest.fixture
+def client():
+    # Um cliente de teste da API, com repositório em memória e
+    # "hoje" parado em 06/12/2026.
+    app = create_app(
+        repository=InMemoryWorkoutRepository(),
+        clock=FixedClock(date(2026, 12, 6)),
+    )
+    return app.test_client()

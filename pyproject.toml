@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
 # Ficha do projeto: nome, versão e versão mínima do Python.
 [project]
 name = "raia_api"
@@ -6,7 +10,7 @@ version = "0.0.1"
 description = "API da Raia, app de registro de treinos de natação."
 requires-python = ">=3.15"
 # Bibliotecas que a Raia precisa para funcionar.
-dependencies = []
+dependencies = ["flask-openapi3[swagger]==4.3.2"]
 
 # Ferramentas usadas só durante o desenvolvimento.
 # Para instalar: python -m pip install --group dev
