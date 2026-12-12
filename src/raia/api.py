@@ -4,7 +4,7 @@ from flask_openapi3 import Info, OpenAPI
 
 from raia.clock import SystemClock
 from raia.registration import check_not_in_future
-from raia.schemas import WorkoutBody, to_json, to_workout
+from raia.schemas import WorkoutBody, WorkoutPath, to_json, to_workout
 from raia.sqlite_repository import SqliteWorkoutRepository
 
 INFO = Info(title="Raia API", version="0.1.0")
@@ -39,5 +39,18 @@ def create_app(repository=None, clock=None):
             return {"message": str(error)}, 400
         stored_workout = repository.add(workout)
         return to_json(stored_workout), 201
+
+    @app.get("/workouts")
+    def list_workouts():
+        """Lista todos os treinos."""
+        return [to_json(workout) for workout in repository.list_all()]
+
+    @app.get("/workouts/<int:workout_id>")
+    def get_workout(path: WorkoutPath):
+        """Busca um treino pelo número."""
+        workout = repository.get(path.workout_id)
+        if workout is None:
+            return {"message": "Treino não encontrado."}, 404
+        return to_json(workout)
 
     return app

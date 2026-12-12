@@ -66,3 +66,9 @@ def to_json(workout):
         ),
         "is_pace_estimated": workout.is_pace_estimated,
     }
+
+
+class WorkoutPath(BaseModel):
+    """O número do treino, como chega no caminho do pedido."""
+
+    workout_id: int

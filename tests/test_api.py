@@ -59,3 +59,34 @@ def test_create_workout_with_unknown_stroke_answers_422(client):
     response = client.post("/workouts", json=workout)
 
     assert response.status_code == 422
+
+def test_list_workouts_is_empty_at_first(client):
+    response = client.get("/workouts")
+
+    assert response.status_code == 200
+    assert response.get_json() == []
+
+
+def test_list_workouts_returns_every_stored_workout(client):
+    client.post("/workouts", json=VALID_WORKOUT)
+    client.post("/workouts", json=VALID_WORKOUT)
+
+    response = client.get("/workouts")
+
+    workout_ids = [workout["workout_id"] for workout in response.get_json()]
+    assert workout_ids == [1, 2]
+
+
+def test_get_workout_returns_the_workout(client):
+    client.post("/workouts", json=VALID_WORKOUT)
+
+    response = client.get("/workouts/1")
+
+    assert response.status_code == 200
+    assert response.get_json()["workout_id"] == 1
+
+
+def test_get_unknown_workout_answers_404(client):
+    response = client.get("/workouts/99")
+
+    assert response.status_code == 404
