@@ -90,3 +90,42 @@ def test_get_unknown_workout_answers_404(client):
     response = client.get("/workouts/99")
 
     assert response.status_code == 404
+
+def test_update_workout_changes_the_stored_workout(client):
+    client.post("/workouts", json=VALID_WORKOUT)
+    changed_workout = {**VALID_WORKOUT, "effort": "hard"}
+
+    response = client.put("/workouts/1", json=changed_workout)
+
+    assert response.status_code == 200
+    assert client.get("/workouts/1").get_json()["effort"] == "hard"
+
+
+def test_update_unknown_workout_answers_404(client):
+    response = client.put("/workouts/99", json=VALID_WORKOUT)
+
+    assert response.status_code == 404
+
+
+def test_update_workout_into_the_future_answers_400(client):
+    client.post("/workouts", json=VALID_WORKOUT)
+    changed_workout = {**VALID_WORKOUT, "workout_date": "2026-12-07"}
+
+    response = client.put("/workouts/1", json=changed_workout)
+
+    assert response.status_code == 400
+
+
+def test_delete_workout_answers_204_and_removes_it(client):
+    client.post("/workouts", json=VALID_WORKOUT)
+
+    response = client.delete("/workouts/1")
+
+    assert response.status_code == 204
+    assert client.get("/workouts/1").status_code == 404
+
+
+def test_delete_unknown_workout_answers_404(client):
+    response = client.delete("/workouts/99")
+
+    assert response.status_code == 404

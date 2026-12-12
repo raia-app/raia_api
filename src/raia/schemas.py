@@ -26,7 +26,7 @@ class WorkoutBody(BaseModel):
     sets: list[WorkoutSetBody]
 
 
-def to_workout(body):
+def to_workout(body, workout_id=None):
     """Transforma o pedido num treino do domínio."""
     return Workout(
         workout_date=body.workout_date,
@@ -40,6 +40,7 @@ def to_workout(body):
             )
             for workout_set in body.sets
         ),
+        workout_id=workout_id,
     )
 
 
