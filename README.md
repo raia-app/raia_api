@@ -1,6 +1,6 @@
 ## Raia API
 
-# ... [![ci](https://github.com/raia-app/raia_api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/raia-app/raia_api/actions/workflows/ci.yml)
+# [![ci](https://github.com/raia-app/raia_api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/raia-app/raia_api/actions/workflows/ci.yml)
 
 1-Pra quem é o Raia? Para atletas amadores acompanharem sua evolução a partir de dados.
 2-Qual problema essa pessoa tem hoje? Dificuldade de medir a própria evolução de maneira fácil.
