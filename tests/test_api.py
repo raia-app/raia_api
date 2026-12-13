@@ -144,3 +144,21 @@ def test_swagger_documents_the_status_codes_of_delete(client):
     responses = spec["paths"]["/workouts/{workout_id}"]["delete"]["responses"]
 
     assert {"204", "404"} <= set(responses)
+
+def test_api_allows_requests_from_other_origins(client):
+    response = client.get("/health", headers={"Origin": "null"})
+
+    assert response.headers["Access-Control-Allow-Origin"] == "null"
+
+
+def test_api_answers_the_browser_preflight(client):
+    response = client.options(
+        "/workouts/1",
+        headers={
+            "Origin": "null",
+            "Access-Control-Request-Method": "DELETE",
+        },
+    )
+
+    assert response.status_code == 200
+    assert "DELETE" in response.headers["Access-Control-Allow-Methods"]
