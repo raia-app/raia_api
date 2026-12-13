@@ -64,7 +64,7 @@ def test_list_workouts_is_empty_at_first(client):
     response = client.get("/workouts")
 
     assert response.status_code == 200
-    assert response.get_json() == []
+    assert response.get_json() == {"workouts": []}
 
 
 def test_list_workouts_returns_every_stored_workout(client):
@@ -73,8 +73,8 @@ def test_list_workouts_returns_every_stored_workout(client):
 
     response = client.get("/workouts")
 
-    workout_ids = [workout["workout_id"] for workout in response.get_json()]
-    assert workout_ids == [1, 2]
+    workouts = response.get_json()["workouts"]
+    assert [workout["workout_id"] for workout in workouts] == [1, 2]
 
 
 def test_get_workout_returns_the_workout(client):
@@ -129,3 +129,18 @@ def test_delete_unknown_workout_answers_404(client):
     response = client.delete("/workouts/99")
 
     assert response.status_code == 404
+
+def test_swagger_documents_the_status_codes_of_create(client):
+    spec = client.get("/openapi/openapi.json").get_json()
+
+    responses = spec["paths"]["/workouts"]["post"]["responses"]
+
+    assert {"201", "400", "422"} <= set(responses)
+
+
+def test_swagger_documents_the_status_codes_of_delete(client):
+    spec = client.get("/openapi/openapi.json").get_json()
+
+    responses = spec["paths"]["/workouts/{workout_id}"]["delete"]["responses"]
+
+    assert {"204", "404"} <= set(responses)
