@@ -1,5 +1,6 @@
 """API da Raia: as rotas HTTP que o front usa."""
 
+from flask_cors import CORS
 from flask_openapi3 import Info, OpenAPI
 
 from raia.clock import SystemClock
@@ -25,6 +26,7 @@ def create_app(repository=None, clock=None):
     if clock is None:
         clock = SystemClock()
     app = OpenAPI(__name__, info=INFO)
+    CORS(app)
     register_error_handlers(app)
     register_routes(app, repository, clock)
     return app
