@@ -1,15 +1,28 @@
 """API da Raia: as rotas HTTP que o front usa."""
 
 from flask_cors import CORS
-from flask_openapi3 import Info, OpenAPI
+from flask_openapi3 import Info, OpenAPI, Tag
 
 from raia.clock import SystemClock
 from raia.registration import check_not_in_future
 from raia.repository import WorkoutNotFoundError
-from raia.schemas import WorkoutBody, WorkoutPath, to_json, to_workout
+from raia.schemas import (
+    MessageResponse,
+    WorkoutBody,
+    WorkoutListResponse,
+    WorkoutPath,
+    WorkoutResponse,
+    to_json,
+    to_workout,
+)
 from raia.sqlite_repository import SqliteWorkoutRepository
 
 INFO = Info(title="Raia API", version="0.1.0")
+HEALTH_TAG = Tag(name="Saúde", description="Se a API está no ar.")
+WORKOUT_TAG = Tag(
+    name="Treinos",
+    description="Registrar, listar, buscar, editar e excluir treinos.",
+)
 DATABASE_PATH = "raia.sqlite3"
 NOT_FOUND_MESSAGE = "Treino não encontrado."
 
@@ -49,24 +62,37 @@ def register_error_handlers(app):
 def register_routes(app, repository, clock):
     """Registra a rota de saúde e as rotas dos treinos."""
 
-    @app.get("/health")
+    @app.get("/health", tags=[HEALTH_TAG])
     def health():
         """Diz se a API está no ar."""
         return {"status": "ok"}
 
-    @app.post("/workouts")
+    @app.post(
+        "/workouts",
+        tags=[WORKOUT_TAG],
+        responses={201: WorkoutResponse, 400: MessageResponse},
+    )
     def create_workout(body: WorkoutBody):
         """Registra um treino novo."""
         check_not_in_future(body.workout_date, clock)
         stored_workout = repository.add(to_workout(body))
         return to_json(stored_workout), 201
 
-    @app.get("/workouts")
+    @app.get(
+        "/workouts",
+        tags=[WORKOUT_TAG],
+        responses={200: WorkoutListResponse},
+    )
     def list_workouts():
         """Lista todos os treinos."""
-        return [to_json(workout) for workout in repository.list_all()]
+        workouts = [to_json(workout) for workout in repository.list_all()]
+        return {"workouts": workouts}
 
-    @app.get("/workouts/<int:workout_id>")
+    @app.get(
+        "/workouts/<int:workout_id>",
+        tags=[WORKOUT_TAG],
+        responses={200: WorkoutResponse, 404: MessageResponse},
+    )
     def get_workout(path: WorkoutPath):
         """Busca um treino pelo número."""
         workout = repository.get(path.workout_id)
@@ -74,7 +100,15 @@ def register_routes(app, repository, clock):
             raise WorkoutNotFoundError(path.workout_id)
         return to_json(workout)
 
-    @app.put("/workouts/<int:workout_id>")
+    @app.put(
+        "/workouts/<int:workout_id>",
+        tags=[WORKOUT_TAG],
+        responses={
+            200: WorkoutResponse,
+            400: MessageResponse,
+            404: MessageResponse,
+        },
+    )
     def update_workout(path: WorkoutPath, body: WorkoutBody):
         """Edita um treino."""
         check_not_in_future(body.workout_date, clock)
@@ -82,7 +116,11 @@ def register_routes(app, repository, clock):
         repository.update(workout)
         return to_json(workout)
 
-    @app.delete("/workouts/<int:workout_id>")
+    @app.delete(
+        "/workouts/<int:workout_id>",
+        tags=[WORKOUT_TAG],
+        responses={204: None, 404: MessageResponse},
+    )
     def delete_workout(path: WorkoutPath):
         """Exclui um treino."""
         repository.delete(path.workout_id)

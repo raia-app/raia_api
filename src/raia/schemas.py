@@ -73,3 +73,36 @@ class WorkoutPath(BaseModel):
     """O número do treino, como chega no caminho do pedido."""
 
     workout_id: int
+
+class WorkoutSetResponse(BaseModel):
+    """Uma série, como sai na resposta."""
+
+    stroke: Stroke
+    distance_in_meters: int
+    duration_in_seconds: int | None
+
+
+class WorkoutResponse(BaseModel):
+    """Um treino, como sai na resposta, com os valores calculados."""
+
+    workout_id: int
+    workout_date: date
+    pool_length_in_meters: int
+    effort: Effort
+    sets: list[WorkoutSetResponse]
+    total_distance_in_meters: int
+    fits_pool: bool
+    pace_seconds_per_100_meters: float | None
+    is_pace_estimated: bool
+
+
+class WorkoutListResponse(BaseModel):
+    """A lista de treinos, dentro de um envelope."""
+
+    workouts: list[WorkoutResponse]
+
+
+class MessageResponse(BaseModel):
+    """Uma mensagem de erro."""
+
+    message: str
