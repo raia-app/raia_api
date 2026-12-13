@@ -33,7 +33,9 @@ class SqliteWorkoutRepository:
 
     def __init__(self, database_path=":memory:"):
         """Abre o banco e cria as tabelas, se ainda não existirem."""
-        self._connection = sqlite3.connect(database_path)
+        self._connection = sqlite3.connect(
+            database_path, check_same_thread=False
+        )
         self._connection.execute("PRAGMA foreign_keys = ON")
         self._connection.executescript(SCHEMA)
 
