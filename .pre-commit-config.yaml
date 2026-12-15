@@ -1,5 +1,14 @@
-# Roda o ruff antes de cada commit, conferindo só o que vai entrar nele.
+# Roda antes de cada commit: barra commits direto na main e confere,
+# com o ruff, só o que vai entrar no commit.
 repos:
+  # Hooks prontos, mantidos pelo próprio projeto pre-commit.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Recusa commits na main e na master. O GitHub já bloqueia o
+      # push; aqui o erro aparece antes, no seu computador.
+      - id: no-commit-to-branch
+  # Hooks que usam as ferramentas instaladas no .venv.
   - repo: local
     hooks:
       - id: ruff
@@ -7,3 +16,4 @@ repos:
         entry: ruff check --fix
         language: system
         types: [python]
+        
