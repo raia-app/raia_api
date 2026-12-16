@@ -147,6 +147,7 @@ raia_api/
 │   └── data_model.md          modelo do banco
 ├── .github/workflows/ci.yml   pipeline: ruff e testes no Ubuntu e no Windows
 ├── .pre-commit-config.yaml    hooks que rodam antes de cada commit
+├── CHANGELOG.md               mudanças de cada versão
 └── pyproject.toml             versão, dependências e configuração do ruff e do pytest
 ```
 
