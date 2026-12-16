@@ -4,6 +4,12 @@ Mudanças importantes de cada versão. O formato segue o
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as
 versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.1] - 2026-12-16
+
+### Removido
+
+- A tabela de decisões do README.
+
 ## [0.1.0] - 2026-12-15
 
 ### Adicionado
@@ -22,4 +28,5 @@ versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 - Pipeline no GitHub Actions, com o ruff e os testes no Ubuntu e no
   Windows.
 
+[0.1.1]: https://github.com/raia-app/raia_api/releases/tag/v0.1.1
 [0.1.0]: https://github.com/raia-app/raia_api/releases/tag/v0.1.0
