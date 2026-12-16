@@ -150,22 +150,3 @@ raia_api/
 ├── CHANGELOG.md               mudanças de cada versão
 └── pyproject.toml             versão, dependências e configuração do ruff e do pytest
 ```
-
-## Decisões
-
-| # | Decisão | Alternativa | Motivo |
-| --- | --- | --- | --- |
-| 1 | Relógio entregue à regra (`Clock`, `FixedClock`, `SystemClock`) | `date.today()` dentro da regra | Testes que não dependem do dia |
-| 2 | Regra da data futura em `registration.py` | Validar no `Workout` | O treino só guarda regras que valem sempre |
-| 3 | Dados acessados por um repositório | SQL nas rotas | SQL num lugar só e API testável sem banco |
-| 4 | Repositório em memória antes do SQLite, com os mesmos testes | Ir direto ao SQLite | Os testes viram a especificação do SQLite |
-| 5 | Contrato do repositório só com a segunda implementação | Contrato desde o início | Não criar antes de precisar |
-| 6 | `workout_id` dado pelo repositório | Guardar o id fora do treino | Editar e excluir precisam da identidade |
-| 7 | Ferramentas rodadas com `python -m` | Desligar o controle de aplicativos do Windows | Manter a segurança do Windows |
-| 8 | Documentação prévia agora, completa na 1.0.0 | Documentar a cada PR | Foco no código até o MVP |
-| 9 | SQL puro com `sqlite3` | ORM, como o SQLAlchemy | Praticar SQL; trocar depois só mexe no repositório |
-| 10 | Erros tratados em `errorhandler` (400 e 404) | `try/except` em cada rota | Rotas curtas |
-| 11 | Uma conexão SQLite para todas as threads | Uma conexão por pedido | Suficiente para um usuário |
-| 12 | CORS aberto para qualquer origem | Só a origem do front | O front aberto do disco tem origem `null` |
-| 13 | O educativo entra no ritmo, e não há rota de resumo do mês | Tirar o educativo do ritmo e criar uma rota de resumo | Nenhuma regra nova sem teste nesta versão |
-| 14 | Hook `no-commit-to-branch` no pre-commit | Só o ruleset do GitHub | Pegar o erro antes do commit |

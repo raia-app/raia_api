@@ -17,7 +17,7 @@ from raia.schemas import (
 )
 from raia.sqlite_repository import SqliteWorkoutRepository
 
-INFO = Info(title="Raia API", version="0.1.0")
+INFO = Info(title="Raia API", version="0.1.1")
 HEALTH_TAG = Tag(name="Saúde", description="Se a API está no ar.")
 WORKOUT_TAG = Tag(
     name="Treinos",
