@@ -1,3 +1,6 @@
+from raia import api
+from raia.sqlite_repository import SqliteWorkoutRepository
+
 VALID_WORKOUT = {
     "workout_date": "2026-12-01",
     "pool_length_in_meters": 25,
@@ -162,3 +165,24 @@ def test_api_answers_the_browser_preflight(client):
 
     assert response.status_code == 200
     assert "DELETE" in response.headers["Access-Control-Allow-Methods"]
+
+def test_app_without_arguments_uses_the_sqlite_database(
+    tmp_path, monkeypatch
+):
+    database_path = tmp_path / "raia.sqlite3"
+    monkeypatch.setattr(api, "DATABASE_PATH", str(database_path))
+    repositories = []
+
+    def create_and_keep(path):
+        repository = SqliteWorkoutRepository(path)
+        repositories.append(repository)
+        return repository
+
+    monkeypatch.setattr(api, "SqliteWorkoutRepository", create_and_keep)
+
+    response = api.create_app().test_client().get("/workouts")
+    repositories[0].close()
+
+    assert response.status_code == 200
+    assert response.get_json() == {"workouts": []}
+    assert database_path.exists()
