@@ -40,6 +40,13 @@ def test_workout_set_with_zero_distance_is_rejected():
     with pytest.raises(ValueError):
         WorkoutSet(Stroke.FREESTYLE, 0)
 
+@pytest.mark.parametrize("duration_in_seconds", [0, -300])
+def test_workout_set_with_time_not_above_zero_is_rejected(
+    duration_in_seconds,
+):
+    with pytest.raises(ValueError):
+        WorkoutSet(Stroke.FREESTYLE, 400, duration_in_seconds)
+
 
 # Testes do treino
 
