@@ -17,11 +17,16 @@ class WorkoutSet:
     duration_in_seconds: int | None = None
 
     def __post_init__(self):
-        """Recusa séries com uma distância que não existe."""
+        """Recusa séries com uma distância ou um tempo que não existem."""
         if self.distance_in_meters <= 0:
             raise ValueError(
                 "A distância da série precisa ser maior que zero."
             )
+        if (
+            self.duration_in_seconds is not None
+            and self.duration_in_seconds <= 0
+        ):
+            raise ValueError("O tempo da série precisa ser maior que zero.")
 
 @dataclass(frozen=True)
 class Workout:
